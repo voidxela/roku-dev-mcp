@@ -49,6 +49,7 @@
     "dist/index.js",
     "docs/INSTALL.md",
     "docs/TESTING.md",
-    "SOURCE-COMMIT"
+    "SOURCE-COMMIT",
+    "npm-shrinkwrap.json"
   ]
 }
