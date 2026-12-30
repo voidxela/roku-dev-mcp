@@ -7,15 +7,28 @@ This guide details how to build and configure the `roku-dev-mcp` server with var
 ## 1. Prerequisites & Build
 
 ### 1.1 Host Environment
-- **Node.js** ≥ 20.0.0 (LTS recommended)
+- **Node.js** ≥ 20.0.0 for the installed CLI (22 LTS recommended); source builds and tests use Node 22.12+ on the 22 LTS line, or 24 LTS or newer.
 - **npm** or **pnpm**
 
-### 1.2 Build the Server
+### 1.2 Install the developer alpha from a qualified GitHub package
+
+Download the `roku-dev-mcp-1.0.0-alpha.1.tgz` and matching checksum from the GitHub prerelease (or obtain the staged artifact from the qualification run). Verify the checksum in the download directory, then install the local package:
+
+```bash
+sha256sum -c roku-dev-mcp-1.0.0-alpha.1.tgz.sha256
+npm install --global ./roku-dev-mcp-1.0.0-alpha.1.tgz
+```
+
+The package includes the source commit and a shrinkwrap of runtime dependencies. Installation requires npm registry access for dependencies. Configure the client to run `roku-dev-mcp` (use the full executable path if the client's PATH differs from your shell). The same environment variables below apply. To avoid ambiguous auto-discovery, set the Roku IP explicitly when targeting a particular device. Do not expose the development tool to an untrusted network or commit device credentials.
+
+The alpha is qualified with simulated endpoints on Ubuntu; it does not claim real-device, Windows or macOS qualification.
+
+### 1.3 Build the Server from Source
 Clone the repository and build the distribution bundle:
 
 ```bash
 cd /path/to/roku-dev-mcp
-npm install
+npm ci
 npm run build
 ```
 
@@ -138,39 +151,15 @@ Add the configuration to your Claude Desktop config file:
 
 For OpenAI Codex environments supporting MCP:
 
-#### Option A: Workspace Settings (`.codex/mcp.json`)
-Add `roku-dev` to `.codex/mcp.json`:
+Use `~/.codex/config.toml` (or a trusted project's `.codex/config.toml`) with the executable on PATH:
 
-```json
-{
-  "mcpServers": {
-    "roku-dev": {
-      "command": "node",
-      "args": ["/absolute/path/to/roku-dev-mcp/dist/index.js"],
-      "env": {
-        "ROKU_DEV_PASSWORD": "your_developer_password",
-        "ROKU_DEVICE_IP": "192.168.1.50"
-      }
-    }
-  }
-}
+```toml
+[mcp_servers.roku-dev]
+command = "roku-dev-mcp"
+env_vars = ["ROKU_DEV_PASSWORD", "ROKU_DEVICE_IP"]
 ```
 
-#### Option B: Global Codex Config (`~/.codex/config.json`)
-```json
-{
-  "mcpServers": {
-    "roku-dev": {
-      "command": "node",
-      "args": ["/absolute/path/to/roku-dev-mcp/dist/index.js"],
-      "env": {
-        "ROKU_DEV_PASSWORD": "your_developer_password",
-        "ROKU_DEVICE_IP": "192.168.1.50"
-      }
-    }
-  }
-}
-```
+Set those variables in the environment from which Codex is launched. For a source build, replace the command with `"node"` and set `args = ["/absolute/path/to/roku-dev-mcp/dist/index.js"]`. Use a full executable path if needed. See [Codex MCP configuration](https://developers.openai.com/codex/mcp).
 
 ---
 
@@ -221,6 +210,8 @@ After configuring your client, verify tool discovery and operation:
 1. **Verify Tools Discovered**:
    Ask the assistant: *"What tools are available from the roku-dev MCP server?"*
    The client should list:
+   - `roku_build`
+   - `roku_deploy`
    - `roku_build_and_deploy`
    - `roku_send_keys`
    - `roku_get_ui_tree`

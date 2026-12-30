@@ -150,7 +150,7 @@ SceneGraph Nodes (all):
         }
       });
 
-      this.installerServer.listen(this.installerPort, () => {
+      this.installerServer.listen(this.installerPort, "127.0.0.1", () => {
         const addr = this.installerServer!.address() as net.AddressInfo;
         this.installerPort = addr.port;
         resolve();
@@ -225,7 +225,7 @@ SceneGraph Nodes (all):
         }
       });
 
-      this.ecpServer.listen(this.ecpPort, () => {
+      this.ecpServer.listen(this.ecpPort, "127.0.0.1", () => {
         const addr = this.ecpServer!.address() as net.AddressInfo;
         this.ecpPort = addr.port;
         resolve();
@@ -246,7 +246,7 @@ SceneGraph Nodes (all):
         });
       });
 
-      this.sgServer.listen(this.sgPort, () => {
+      this.sgServer.listen(this.sgPort, "127.0.0.1", () => {
         const addr = this.sgServer!.address() as net.AddressInfo;
         this.sgPort = addr.port;
         resolve();
@@ -278,7 +278,7 @@ SceneGraph Nodes (all):
         });
       });
 
-      this.bsServer.listen(this.bsPort, () => {
+      this.bsServer.listen(this.bsPort, "127.0.0.1", () => {
         const addr = this.bsServer!.address() as net.AddressInfo;
         this.bsPort = addr.port;
         resolve();

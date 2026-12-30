@@ -40,7 +40,7 @@ export function createRokuDevServer(
 ): { server: McpServer; adapters: ServerAdapters } {
   const server = new McpServer({
     name: "roku-dev",
-    version: "1.0.0",
+    version: "1.0.0-alpha.1",
     description:
       "Roku development toolkit for AI-assisted BrightScript/SceneGraph development",
   });

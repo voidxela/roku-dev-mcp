@@ -236,7 +236,7 @@ export const LaunchInputSchema = z.object({
       "Media type hint for deep linking (passed as mediaType query parameter). Common values: series, movie, episode, short-form."
     ),
   params: z
-    .record(z.string())
+    .record(z.string(), z.string())
     .optional()
     .describe(
       "Additional arbitrary query parameters to include in the launch URL."
