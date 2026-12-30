@@ -1,6 +1,6 @@
 {
   "name": "roku-dev-mcp",
-  "version": "1.0.0",
+  "version": "1.0.0-alpha.1",
   "description": "Roku development toolkit for AI-assisted BrightScript/SceneGraph development",
   "type": "module",
   "main": "dist/index.js",
@@ -15,7 +15,8 @@
     "test:unit": "vitest run test/unit",
     "test:watch": "vitest test/unit",
     "test:integration": "ROKU_INTEGRATION_TEST=1 vitest run test/integration",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:package": "vitest run test/package"
   },
   "keywords": [
     "roku",
@@ -43,5 +44,11 @@
   },
   "engines": {
     "node": ">=20.0.0"
-  }
+  },
+  "files": [
+    "dist/index.js",
+    "docs/INSTALL.md",
+    "docs/TESTING.md",
+    "SOURCE-COMMIT"
+  ]
 }

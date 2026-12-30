@@ -4,6 +4,8 @@
 [![Node](https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen.svg)](https://nodejs.org)
 [![MCP](https://img.shields.io/badge/MCP-1.0.0-orange.svg)](https://modelcontextprotocol.io)
 
+Developer alpha: this is a local-network development tool, not a production Roku service. The release gate covers the installed CLI and simulated Roku protocols on Linux; physical-device behavior is not qualified by CI. See [installation](docs/INSTALL.md) and [testing](docs/TESTING.md).
+
 An autonomous Model Context Protocol (MCP) server that empowers AI coding agents (such as Antigravity, Claude, and Cursor) to develop, deploy, navigate, inspect, and debug Roku BrightScript and SceneGraph applications.
 
 ---

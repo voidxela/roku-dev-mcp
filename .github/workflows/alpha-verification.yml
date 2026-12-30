@@ -1,0 +1,63 @@
+name: Alpha release verification
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      ROKU_INTEGRATION_TEST: "0"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.ref || github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+      - name: Install locked dependencies, audit and verify
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/diagnostics"
+          (
+            node --version
+            npm --version
+            git rev-parse HEAD
+            npm ci
+            npm audit --audit-level=high
+            npm run typecheck
+            npm run test:unit
+            npm run build
+            git diff --exit-code
+          ) 2>&1 | tee "$RUNNER_TEMP/diagnostics/quality.log"
+      - name: Build and exercise installed package
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/qualified"
+          bash scripts/verify-alpha.sh "$RUNNER_TEMP/qualified" 2>&1 | tee "$RUNNER_TEMP/diagnostics/package.log"
+      - name: Retain qualified package
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: roku-mcp-alpha
+          path: |
+            ${{ runner.temp }}/qualified/*.tgz
+            ${{ runner.temp }}/qualified/*.sha256
+          if-no-files-found: error
+          retention-days: 14
+      - name: Retain verification diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: alpha-diagnostics
+          path: ${{ runner.temp }}/diagnostics/
+          if-no-files-found: warn
+          retention-days: 14

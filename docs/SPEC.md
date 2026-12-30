@@ -1,6 +1,6 @@
 # Roku Development MCP Server — Design Specification
 
-> **Version:** 1.0.0-draft
+> **Version:** 1.0.0-alpha.1
 > **Status:** Design
 > **License:** [Unlicense](../LICENSE)
 
@@ -180,7 +180,7 @@ The server registers itself with the following metadata:
 ```typescript
 const server = new McpServer({
   name: "roku-dev",
-  version: "1.0.0",
+  version: "1.0.0-alpha.1",
   description: "Roku development toolkit for AI-assisted BrightScript/SceneGraph development",
 });
 ```

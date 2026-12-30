@@ -42,9 +42,9 @@ export async function loadConfig(
   let deviceIp = process.env.ROKU_DEVICE_IP?.trim();
 
   if (!deviceIp && options.discoverIp) {
-    console.log("[INFO] ROKU_DEVICE_IP not set. Initiating SSDP discovery...");
+    console.error("[INFO] ROKU_DEVICE_IP not set. Initiating SSDP discovery...");
     deviceIp = await discoverFirstRokuDevice(5000);
-    console.log(`[INFO] Discovered Roku device at IP: ${deviceIp}`);
+    console.error(`[INFO] Discovered Roku device at IP: ${deviceIp}`);
   }
 
   const logBufferSize = parseInt(

@@ -25,7 +25,7 @@ The repository features a two-tiered testing architecture:
 ```
 
 ### 1.1 Unit Tests (`test/unit/`)
-- Run with `npm test`.
+- Run with `npm run test:unit`.
 - Completely self-contained and run in offline/CI environments.
 - Use `MockRokuDevice` to simulate all 4 Roku ports (80, 8060, 8080, 8085).
 - Validate line parsing, XML parsing, regex crash detection, ring buffering, Digest Auth generation, mutex concurrency, and MCP tool serialization.
@@ -36,6 +36,10 @@ The repository features a two-tiered testing architecture:
 - Validate end-to-end sideloading, ECP key navigation, live SceneGraph debug tree dumps, screenshot capture, asynchronous polling, and crash recovery.
 
 ---
+
+### 1.3 Installed-package qualification
+
+The read-only GitHub Actions workflow runs the locked build, unit suite, typecheck, dependency audit, creates the npm tarball from an allowlisted staging directory, installs it in an isolated directory and launches the installed executable over MCP stdio. The test uses the existing mock Roku fixture to check tool registration, keypress, playback and wait behavior. The source commit and SHA-256 sidecar identify the candidate. Hardware integration is not run by this workflow.
 
 ## 2. Checkpoint: Step-by-Step Manual Integration Test Run
 
