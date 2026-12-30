@@ -7,7 +7,7 @@ This guide details how to build and configure the `roku-dev-mcp` server with var
 ## 1. Prerequisites & Build
 
 ### 1.1 Host Environment
-- **Node.js** ≥ 20.0.0 (LTS recommended)
+- **Node.js** ≥ 20.0.0 for the installed CLI (22 LTS recommended); source builds and tests use Node 22.12+ on the 22 LTS line, or 24 LTS or newer.
 - **npm** or **pnpm**
 
 ### 1.2 Install the developer alpha from a qualified GitHub package

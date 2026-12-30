@@ -78,7 +78,7 @@ When several local MCP clients target the same Roku, they coordinate their Brigh
    - Ports `80`, `8060`, `8080`, and `8085` must be accessible.
 
 ### 3.2 Host Environment
-- **Node.js**: `≥ 20.0.0` (LTS recommended)
+- **Node.js**: `≥ 20.0.0` for the installed CLI; source builds and tests require Node 22.12+ on the 22 LTS line, or 24 LTS or newer.
 - **npm** or **pnpm**
 
 ---

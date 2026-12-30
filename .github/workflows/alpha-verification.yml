@@ -24,37 +24,6 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22"
-      - name: Generate compatible audit remediation candidate (review required)
-        run: |
-          set -euo pipefail
-          cp package-lock.json "$RUNNER_TEMP/original-lock.json"
-          npm install --ignore-scripts --package-lock-only --save-exact zod@4.6.7
-          npm install --ignore-scripts --package-lock-only --save-dev --save-exact vitest@5.1.2
-          set +e
-          npm audit fix --ignore-scripts --package-lock-only
-          status=$?
-          set -e
-          echo "Compatible audit remediation exit: $status"
-          node --input-type=module <<'NODE'
-          import fs from 'node:fs';
-          import crypto from 'node:crypto';
-          const old = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + '/original-lock.json'));
-          const bytes = fs.readFileSync('package-lock.json');
-          const next = JSON.parse(bytes);
-          console.log('LOCK_SHA256:' + crypto.createHash('sha256').update(bytes).digest('hex'));
-          console.log('PACKAGE_JSON:' + JSON.stringify(JSON.parse(fs.readFileSync('package.json'))));
-          let changed = 0;
-          for (const key of new Set([...Object.keys(old.packages), ...Object.keys(next.packages)])) {
-            if (JSON.stringify(old.packages[key]) !== JSON.stringify(next.packages[key])) {
-              console.log('LOCK_DELTA:' + JSON.stringify([key, next.packages[key] ?? null]));
-              changed++;
-            }
-          }
-          console.log('LOCK_DELTA_COUNT:' + changed);
-          NODE
-          npm audit --audit-level=high
-          echo "Lock remediation requires review and commit before qualification."
-          exit 1
       - name: Install locked dependencies, audit and verify
         run: |
           set -euo pipefail
@@ -63,6 +32,7 @@ jobs:
             node --version
             npm --version
             git rev-parse HEAD
+            sha256sum package-lock.json
             npm ci
             npm audit --audit-level=high
             npm run typecheck
